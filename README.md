@@ -8,6 +8,7 @@ Construo ferramentas para quem vende, visita loja e fecha mês: painéis, apps d
 
 ## Em números (set–dez/2026)
 
+- **700+ contribuições** no GitHub em 2026 (conta de trabalho)
 - **300+ pull requests** abertos, mais de **260 integrados**, em 3 sistemas
 - Uma **plataforma web interna**, um **app de vendas** e um **app de campo (PWA)**
 - Trabalho em time, com revisão de código e CI
