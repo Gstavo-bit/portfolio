@@ -2,7 +2,7 @@
 
 **Site:** https://gstavo-bit.github.io/portfolio/
 
-Desenvolvedor trainee | Dados, sistemas internos e IA aplicada | Estudante na UEL
+Desenvolvedor trainee | Dados, sistemas internos e IA aplicada | Estudante de Ciência de Dados e IA na UEL
 
 Construo ferramentas para quem vende, visita loja e fecha mês: painéis, apps de campo, automações e IA.
 
@@ -41,4 +41,4 @@ Construo ferramentas para quem vende, visita loja e fecha mês: painéis, apps d
 
 ## Contato
 
-[github.com/Gstavo-bit](https://github.com/Gstavo-bit)
+[gustavomain1@outlook.com](mailto:gustavomain1@outlook.com) · [LinkedIn](https://www.linkedin.com/in/gustavo-alvares-pereira-de-melo-898337408) · [GitHub](https://github.com/Gstavo-bit)
