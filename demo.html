@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exemplo de tela</title>
+<style>
+:root{--navy:#0b2e5c;--navy2:#12447f;--soft:#eaf0f8;--bg:#f0f4f8;--linha:#dfe5ec;--ink:#1f2a37;--mut:#6b7280;--ok:#1f9d63;--al:#e08a00;--er:#d64541}
+*{box-sizing:border-box;margin:0}
+body{font:13.5px/1.45 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.top{height:58px;background:linear-gradient(90deg,#082243,#0b2e5c 60%,#12447f);color:#fff;display:flex;align-items:center;gap:14px;padding:0 20px;position:sticky;top:0;z-index:2}
+.logo{width:32px;height:32px;border-radius:8px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.top b{font-size:15px;line-height:1.15}.top small{display:block;opacity:.65;font-weight:400;font-size:11px}
+.busca{margin-left:40px;background:#ffffff1f;border-radius:8px;padding:6px 14px;width:300px;opacity:.85}
+.user{margin-left:auto;display:flex;gap:10px;align-items:center}.av{width:32px;height:32px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-weight:700}
+.corpo{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 58px)}
+aside{background:#fff;border-right:1px solid var(--linha);padding:14px 10px}
+aside h4{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:14px 10px 6px}
+aside a{display:block;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+aside a:hover{background:var(--soft)}aside a.on{background:var(--navy);color:#fff;font-weight:600}
+main{padding:18px 22px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.mig{color:var(--mut);font-size:12px}
+.cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.cab h1{font-size:21px;color:var(--navy)}.cab p{color:var(--mut)}
+.acoes{margin-left:auto;display:flex;gap:8px}
+button{font:inherit;cursor:pointer;border:1px solid var(--linha);background:linear-gradient(#fff,#eef1f5);border-radius:8px;padding:6px 13px;color:var(--ink)}
+button.p{background:var(--navy);border-color:var(--navy);color:#fff}button.d{background:var(--er);border-color:var(--er);color:#fff}
+.abas{display:flex;gap:4px;border-bottom:2px solid var(--linha)}.abas button{border:0;background:none;border-radius:0;padding:8px 14px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px}.abas button.on{color:var(--navy);border-color:var(--navy);font-weight:700}
+.filtros{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#fff;border:1px solid var(--linha);border-radius:99px;padding:5px 13px}.chip b{color:var(--navy)}
+.g{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1.6fr 1fr}
+.c{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:15px;box-shadow:0 2px 12px rgba(11,46,92,.07);min-width:0;overflow-x:auto}
+.c h3{font-size:13.5px;color:var(--navy);margin-bottom:10px}
+.kpi small{color:var(--mut);text-transform:uppercase;font-size:11px;letter-spacing:.05em}.kpi b{display:block;font-size:24px;color:var(--navy);margin:2px 0}.kpi span{font-size:12px}
+.up{color:var(--ok)}.dn{color:var(--er)}
+table{width:100%;border-collapse:collapse}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:#f6f8fa;text-align:left}td,th{padding:8px 10px;border-bottom:1px solid #edf0f4;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#e7ebf0;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--navy2)}
+.linha{display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:9px 0}
+.pill{border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:600}.v{background:#e3f4ea;color:#14744a}.a{background:#fff1d6;color:#8a5600}.r{background:#fde5e4;color:#a82f2b}
+.leg{display:flex;gap:16px;color:var(--mut);font-size:12px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal>div{border:1px solid var(--linha);border-radius:8px;padding:7px 9px;min-height:64px}.cal>div>b{display:block;color:var(--navy)}
+.aviso{font-size:11.5px;color:var(--mut);text-align:center;margin-top:auto}
+/* apps móveis */
+.palco{display:flex;gap:42px;justify-content:center;padding:6px 0}
+.cel{width:262px;height:560px;border:9px solid #14181f;border-radius:40px;background:#f2f2f7;overflow:hidden;box-shadow:0 18px 40px rgba(11,46,92,.25);display:flex;flex-direction:column}
+.cel header{background:#005bb8;color:#fff;padding:22px 16px 14px;font-weight:700;font-size:17px}.cel header small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.cel section{padding:12px;display:flex;flex-direction:column;gap:9px;flex:1}.ios{background:#fff;border-radius:12px;padding:11px 12px}
+.cel button{background:#005bb8;border:0;color:#fff;border-radius:11px;padding:10px;font-weight:600}
+.nav{display:flex;justify-content:space-around;background:#fff;border-top:1px solid #ddd;padding:9px 0 12px;font-size:11px;color:#8a8a8e}.nav b{color:#005bb8}
+@media(max-width:900px){.corpo{grid-template-columns:1fr}aside,.busca{display:none}.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.palco{flex-wrap:wrap}}
+</style></head><body>
+<div class="top"><div class="logo">P</div><b>Portal Comercial<small>ambiente de demonstração</small></b><div class="busca">Buscar tela, cliente ou pedido</div><div class="user">Usuário Demo<div class="av">UD</div></div></div>
+<div class="corpo"><aside id="menu"></aside><main id="m"></main></div>
+<script src="telas.js"></script>
+<script>
+const slug=new URLSearchParams(location.search).get("t");
+const [id,area,nome,desc,modelo]=TELAS.find(x=>x[0]===slug)||TELAS[0];
+document.title=nome+" (exemplo)";
+const AREAS={vendas:"Comercial",metas:"Metas e verba",operacao:"Operação",apps:"Apps e administração"};
+// abas e colunas por tela (genéricas)
+const ABAS={reuniao:["Indicadores","Cobertura","Ranking","Cancelados","Apresentação"],sellin:["Visão geral","Por rede","Por produto","Foco"],"vendas-dia":["Resumo do dia","Mesas","Calendário","Apresentação"],"metas-categoria":["Visão geral","Por rota","Pontuação"],desdobramento:["Linha","Equipe","Rota"],"metas-canal":["Grade","Sugestão","Comparativo"],verba:["Fila","Saldo","Uso","Cadastro"],pedidos:["Painel","Cargas","Rastreio","Auditoria"],credito:["Pendentes","Histórico"],distribuidora:["Vendas","Devoluções"]};
+const COLS={sellin:["Rede","Canal","Ano anterior","Realizado"],"sem-compra":["Cliente","Rota","Última compra","Dias sem compra"],devolucoes:["Nota","Cliente","Motivo","Valor"],"metas-categoria":["Categoria","Linha","Meta","Realizado"],desdobramento:["Equipe","Rota","Sugestão","Meta"],"metas-canal":["Canal","Categoria","Atual","Nova meta"],acessos:["Usuário","Perfil","Vínculo","Último acesso"],termos:["Usuário","Versão","Aceito em","Origem"],diagnostico:["Login","Tela","Permissão","Último uso"],acoes:["Ação","Cliente","Data","Valor"],acompanhamento:["Equipe","Rota","Meta","Realizado"]};
+let s=[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
+const r=(a,b)=>(s=s*48271%2147483647,a+s%(b-a+1)), de=n=>Array.from({length:n},(_,i)=>i), L="ABCDEFGHIJKL";
+const R=v=>"R$ "+v.toLocaleString("pt-BR"), pill=()=>[["v","Em dia"],["a","Atenção"],["r","Pendente"]][[0,0,0,1,1,2][r(0,5)]].join('">').replace(/^/,'<span class="pill ')+"</span>";
+const bar=(p)=>`<div class="bar"><i style="width:${p}%;background:${p>79?"var(--ok)":p>54?"var(--navy2)":"var(--al)"}"></i></div>`;
+const kpis=()=>`<div class="g g4">${[["Faturamento",R(r(180,900)*1000)],["Atingimento da meta",r(72,104)+"%"],["Clientes positivados",r(320,1400).toLocaleString("pt-BR")],["Pendências",r(4,38)]].map(([k,v],i)=>{const d=r(1,14),ok=r(0,3)>0;return `<div class="c kpi"><small>${k}</small><b>${v}</b><span class="${ok?"up":"dn"}">${ok?"▲":"▼"} ${d}%</span> <span class="mig">vs. mês anterior</span>${i==1?bar(parseInt(v)):""}</div>`}).join("")}</div>`;
+function colunas(){let h="";const meta=de(12).map(()=>r(95,150));meta.forEach((m,i)=>{const v=r(70,165),x=30+i*49;h+=`<rect x="${x}" y="${180-v}" width="17" height="${v}" rx="3" fill="#0b2e5c"/><rect x="${x+19}" y="${180-m}" width="17" height="${m}" rx="3" fill="#b8c7dc"/><text x="${x+18}" y="196" font-size="10" text-anchor="middle" fill="#6b7280">${["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][i]}</text>`});
+ return `<div class="c"><h3>Realizado x meta por mês</h3><svg viewBox="0 0 620 200" width="100%">${[30,80,130,180].map(y=>`<path d="M20 ${y}H612" stroke="#edf0f4"/>`).join("")}${h}</svg><div class="leg"><span><i style="background:#0b2e5c"></i>Realizado</span><span><i style="background:#b8c7dc"></i>Meta</span></div></div>`}
+function rosca(){const p=[r(30,45),r(20,30),r(10,20)];p.push(100-p[0]-p[1]-p[2]);const cor=["#0b2e5c","#2f6fb5","#7aa7d9","#cbd8ea"];let o=25,h="";p.forEach((v,i)=>{h+=`<circle cx="21" cy="21" r="15.9" fill="none" stroke="${cor[i]}" stroke-width="7" stroke-dasharray="${v} ${100-v}" stroke-dashoffset="${o}"/>`;o-=v});
+ return `<div class="c"><h3>Participação por linha</h3><div style="display:flex;gap:18px;align-items:center"><svg viewBox="0 0 42 42" width="150">${h}<text x="21" y="23" font-size="6" font-weight="700" text-anchor="middle" fill="#0b2e5c">100%</text></svg><div>${p.map((v,i)=>`<div class="leg" style="margin:6px 0"><span><i style="background:${cor[i]}"></i>Linha ${L[i]} · ${v}%</span></div>`).join("")}</div></div></div>`}
+const barras=(t,n)=>`<div class="c"><h3>${t}</h3>${de(n).map(i=>{const p=r(38,98);return `<div class="linha"><span>${t.includes("equipe")?"Equipe "+(i+1):"Categoria "+L[i]}</span>${bar(p)}<b>${p}%</b></div>`}).join("")}</div>`;
+function tabela(titulo,n=8,extra){const c=COLS[id]||["Cliente","Rota","Meta","Realizado"];
+ const cel=(h,i)=>/Valor|Realizado|Meta$|Atual|Nova|Sugestão|Ano ant/.test(h)?R(r(800,48000)):/Cliente|Rede/.test(h)?"Cliente "+L[i%12]+" Ltda.":/Usuário|Login/.test(h)?"usuario."+L[i%12].toLowerCase():/Rota/.test(h)?"R-"+r(101,190):/Data|Aceito|Última|Último/.test(h)?String(r(1,28)).padStart(2,"0")+"/11":/Dias/.test(h)?r(8,90):/Nota/.test(h)?r(10000,99999):/Versão/.test(h)?"v2."+r(0,3):h+" "+L[r(0,5)];
+ return `<div class="c"><h3>${titulo}</h3><table><tr>${c.map(h=>`<th>${h}</th>`).join("")}<th>${extra?"Ação":"Situação"}</th></tr>${de(n).map(i=>`<tr>${c.map(h=>`<td>${cel(h,i)}</td>`).join("")}<td>${extra?`<button class="p" onclick="this.parentNode.innerHTML='<span class=\\'pill v\\'>Aprovado</span>'">Aprovar</button> <button onclick="this.parentNode.innerHTML='<span class=\\'pill r\\'>Negado</span>'">Negar</button>`:pill()}</td></tr>`).join("")}</table></div>`}
+const cel=(tit,sub,corpo,abaAtiva)=>`<div class="cel"><header>${tit}<small>${sub}</small></header><section>${corpo}</section><div class="nav">${["Início","Rotas","Fotos","Mais"].map((n,i)=>i==abaAtiva?`<b>${n}</b>`:`<span>${n}</span>`).join("")}</div></div>`;
+const loja=()=>de(4).map(i=>`<div class="ios"><b>Loja ${L[i]}</b> <span style="float:right">${pill()}</span><div class="mig">${r(2,14)} itens · ${r(1,9)},${r(0,9)} km</div></div>`).join("");
+const M={
+painel:()=>kpis()+`<div class="g g2">${colunas()}${rosca()}</div><div class="g g2">${tabela("Detalhe",6)}${barras("Atingimento por equipe",5)}</div>`,
+tabela:()=>kpis()+tabela("Detalhamento",10),
+ranking:()=>`<div class="g g4" style="grid-template-columns:repeat(3,1fr)">${[1,0,2].map(i=>`<div class="c" style="text-align:center;${i?"margin-top:22px":""}"><div style="font-size:30px">${["🥇","🥈","🥉"][i]}</div><h3>Equipe ${L[i]}</h3><b style="font-size:24px;color:var(--navy)">${980-i*70} pts</b></div>`).join("")}</div><div class="g g2">${barras("Pontos por equipe",8)}${rosca()}</div>`,
+aprovacao:()=>kpis()+`<div class="filtros"><span class="chip">Situação: <b>Pendente</b></span><span class="chip">Equipe: <b>Todas</b></span><span class="chip">Período: <b>Novembro</b></span></div>`+tabela("Aguardando aprovação",8,true),
+calendario:()=>kpis()+`<div class="c"><h3>Novembro · meta diária x realizado</h3><div class="cal">${["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d=>`<small class="mig">${d}</small>`).join("")}${de(28).map(i=>{if(i%7>4)return `<div style="background:#f6f8fa"><b>${i+1}</b></div>`;const p=r(55,118);return `<div><b>${i+1}</b>${R(r(12,48)*1000)}${bar(Math.min(p,100))}<small class="mig">${p}%</small></div>`}).join("")}</div></div>`,
+mapa:()=>{const rua=de(9).map(i=>`<path d="M0 ${20+i*40+r(-9,9)}C300 ${r(0,360)} 600 ${r(0,360)} 1000 ${20+i*40}" stroke="#fff" stroke-width="${i%3?4:9}" fill="none"/><path d="M${i*120+r(0,40)} 0L${i*120+r(-90,120)} 360" stroke="#fff" stroke-width="4"/>`).join("");
+ const pts=de(9).map(i=>[80+i*105+r(-30,30),r(60,300)]);
+ return kpis()+`<div class="g g2"><div class="c" style="padding:8px"><svg viewBox="0 0 1000 360" width="100%" style="border-radius:8px"><rect width="1000" height="360" fill="#e4ece6"/><ellipse cx="780" cy="90" rx="110" ry="60" fill="#cfe5cf"/>${rua}<polyline points="${pts.join(" ")}" fill="none" stroke="#2f6fb5" stroke-width="4" stroke-dasharray="10 6"/>${pts.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="14" fill="${i<6?"#1f9d63":"#e08a00"}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4}" font-size="13" fill="#fff" text-anchor="middle">${i+1}</text>`).join("")}</svg></div>${barras("Visitas por equipe",6)}</div>`},
+fluxo:()=>kpis()+`<div class="g g4">${["Recebido","Em análise","Em execução","Concluído"].map((c,k)=>`<div class="c" style="background:#f8fafc"><h3>${c}</h3>${de(3).map(()=>`<div class="c" style="margin-bottom:9px;border-left:4px solid ${["#6b7280","#e08a00","#2f6fb5","#1f9d63"][k]}"><b>Carga ${r(100,999)}</b><div class="mig">${r(4,30)} pedidos · ${R(r(5,90)*1000)}</div></div>`).join("")}</div>`).join("")}</div>`,
+galeria:()=>`<div class="g" style="grid-template-columns:repeat(5,1fr)">${de(10).map(i=>{const h=r(0,360);return `<div class="c"><svg viewBox="0 0 100 90" width="100%"><rect width="100" height="90" rx="8" fill="hsl(${h} 45% 95%)"/><ellipse cx="50" cy="80" rx="22" ry="4" fill="#0002"/><rect x="33" y="${i%2?14:28}" width="34" height="${i%2?66:52}" rx="${i%2?12:5}" fill="hsl(${h} 55% 48%)"/><rect x="33" y="44" width="34" height="18" fill="#fff" opacity=".88"/><text x="50" y="56" font-size="8" text-anchor="middle">MARCA ${L[i]}</text></svg><b>Produto ${L[i]}</b><div class="mig">Cód. ${r(10000,99999)}</div></div>`}).join("")}</div>`,
+celular:()=>{const v=id==="app-vendas";const a=cel(v?"Minha rota":"Visitas de hoje","Usuário Demo · terça",`<div class="ios"><b>${r(55,82)}% da meta</b>${bar(68)}</div>${loja()}`,1);
+ const b=v?cel("Pedir verba","Cliente A",`<div class="ios">Produto<br><b>Produto Demo 400 g</b></div><div class="ios">Quantidade<br><b>24 caixas</b></div><div class="ios">Preço unitário<br><b>R$ 8,90</b></div><div class="ios">Saldo disponível ${bar(62)}</div><button>Enviar para aprovação</button>`,0):cel("Foto da gôndola","Loja A",`<svg viewBox="0 0 200 170" style="border-radius:12px"><rect width="200" height="170" fill="#d9cfc1"/>${de(3).map(y=>de(8).map(x=>`<rect x="${6+x*24}" y="${8+y*54}" width="20" height="44" rx="3" fill="hsl(${x<4?212:r(0,360)} 55% 50%)"/>`).join("")+`<rect y="${52+y*54}" width="200" height="5" fill="#8d7b66"/>`).join("")}<rect x="4" y="4" width="97" height="162" fill="none" stroke="#34c759" stroke-width="3"/></svg><div class="ios">Participação da marca <b style="float:right">${r(38,56)}%</b>${bar(48)}</div><div class="ios">Preço lido <b style="float:right">R$ 7,49</b></div><button>Salvar leitura</button>`,2);
+ const c=cel(v?"Campanha":"Resumo do dia",v?"Novembro":"Sincronizado",`<div class="ios"><b style="font-size:26px;color:#005bb8">${r(620,980)} pts</b><div class="mig">posição ${r(2,6)} no ranking</div></div>${de(5).map(i=>`<div class="ios">Categoria ${L[i]}${bar(r(35,95))}</div>`).join("")}`,3);
+ return `<div class="palco">${a}${b}${c}</div>`}};
+document.getElementById("menu").innerHTML=Object.entries(AREAS).filter(([k])=>k===area).concat(Object.entries(AREAS).filter(([k])=>k!==area)).slice(0,2).map(([k,t])=>`<h4>${t}</h4>`+TELAS.filter(x=>x[1]===k).map(x=>`<a href="demo.html?t=${x[0]}" class="${x[0]===id?"on":""}">${x[2]}</a>`).join("")).join("")+`<h4>Portfólio</h4><a href="index.html">← Voltar</a>`;
+const abas=ABAS[id]||["Visão geral","Detalhe"];
+document.getElementById("m").innerHTML=`<div class="mig">Início / ${AREAS[area]} / ${nome}</div><div class="cab"><div><h1>${nome}</h1><p>${desc}</p></div><div class="acoes"><button>⟳ Atualizar</button><button>⬇ Excel</button><button class="p">+ Novo</button></div></div>${modelo==="celular"?"":`<div class="abas">${abas.map((a,i)=>`<button class="${i?"":"on"}">${a}</button>`).join("")}</div>`}${M[modelo]()}<p class="aviso">Exemplo ilustrativo refeito para portfólio. Nomes, marcas e números são fictícios.</p>`;
+document.querySelectorAll(".abas button").forEach(b=>b.onclick=()=>document.querySelectorAll(".abas button").forEach(x=>x.classList.toggle("on",x===b)));
+</script></body></html>
